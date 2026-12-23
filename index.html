@@ -1,32 +1,30 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kho Ebook Miễn Phí</title>
-  <link rel="stylesheet" href="style.css">
-  <script type="text/javascript">
-    var link4m_url = 'https://link4m.com/';
-    var link4m_api_token = '6751046db26053200e3c0bbf';
-    var link4m_advert = 2;
-    var link4m_domains = ['archive.org', 'uploading.com', 'uploadable.ch'];
-  </script>
-  <script src="https://link4m.com/js/full-script.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh Sách Sách (A - Z)</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Thanh tìm kiếm -->
-  <div class="search-container">
-    <input type="text" id="searchInput" placeholder="Tìm kiếm theo tên hoặc tác giả...">
-  </div>
-  
-  <!-- Container chứa các button lọc theo thể loại (genes) -->
-  <div class="genes-container"></div>
-  
-  <!-- Danh sách sách -->
-  <div class="image-list-wrapper">
-    <ul id="imageList"></ul>
-  </div>
-  
-  <script src="script.js"></script>
+
+    <div class="container">
+        <h2>Kho Sách Sưu Tầm (Sắp xếp A &rarr; Z)</h2>
+        
+        <div class="search-container">
+            <input type="text" id="searchBox" placeholder="Nhập tên sách hoặc tác giả để tìm nhanh..." onkeyup="filterBooks()">
+        </div>
+
+        <!-- Vùng hiển thị các cột sách -->
+        <div class="book-grid" id="bookGrid"></div>
+
+        <!-- Vùng phân trang -->
+        <div class="pagination" id="pagination"></div>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
