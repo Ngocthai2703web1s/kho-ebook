@@ -234,11 +234,19 @@ function createLetterButton(value, label) {
 
 function ensureMetaElement() {
     let meta = document.getElementById('resultMeta');
-    if (!meta && gridElement?.parentNode) {
+    if (!meta && paginationElement?.parentNode) {
+        let footerBar = paginationElement.parentElement;
+        if (!footerBar.classList.contains('footer-bar')) {
+            footerBar = document.createElement('div');
+            footerBar.className = 'footer-bar';
+            paginationElement.parentNode.insertBefore(footerBar, paginationElement);
+            footerBar.appendChild(paginationElement);
+        }
+
         meta = document.createElement('div');
         meta.id = 'resultMeta';
         meta.className = 'result-meta';
-        gridElement.parentNode.insertBefore(meta, gridElement);
+        footerBar.appendChild(meta);
     }
     return meta;
 }
